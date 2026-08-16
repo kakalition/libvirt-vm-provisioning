@@ -1,0 +1,27 @@
+#cloud-config
+hostname: main-box
+
+# Properly modify the pre-existing default cloud image user account
+system_info:
+  default_user:
+    name: ubuntu
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIKRF8PCivHJ3GcuUlIkvjcOvl7Ngc7bLy+IAMGw5t+jH kakalition@gmail.com
+
+ssh_pwauth: false
+package_update: true
+
+# Explicitly wake up the virtio network link profile
+network:
+  version: 2
+  ethernets:
+    enp1s0:
+      dhcp4: true
+
+packages:
+  - qemu-guest-agent
+  - curl
+
+runcmd:
+  - [ systemctl, daemon-reload ]
+  - [ systemctl, enable, --now, qemu-guest-agent ]
